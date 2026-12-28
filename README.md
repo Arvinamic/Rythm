@@ -42,3 +42,31 @@ Open `index.html` in a browser (or serve the repository with a static web server
 - `POST /api/separate` multipart form field `file`
 - `GET /api/jobs/{job_id}`
 - `GET /outputs/{job_id}/{stem}.wav`
+
+
+## Android app and installable web app
+
+The project now includes an installable Progressive Web App (PWA) shell and a Capacitor Android wrapper.
+
+### Install on Android as a PWA
+
+1. Publish the repository with GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
+2. Open the published HTTPS site in Chrome on Android.
+3. Use Chrome's menu → **Install app** (or **Add to Home screen**).
+
+The PWA caches the app shell for repeat/offline launches. Audio separation still requires the FastAPI + Demucs backend and an internet connection to reach it.
+
+### Build an Android APK with GitHub Actions
+
+1. Push the repository to GitHub.
+2. Open **Actions** → **Build Android APK**.
+3. Run the workflow manually with **Run workflow**, or let a matching code change trigger it.
+4. When it finishes, open the workflow run and download the `rhythm-strike-android-debug` artifact. It contains `app-debug.apk`.
+
+This workflow builds a debug APK. It is suitable for personal testing; a signed release APK/AAB and Play Store publication require a release signing setup.
+
+### Android notes
+
+- The Android wrapper packages the same web game using Capacitor; the browser/PWA version remains available.
+- Profile, records and song metadata remain stored locally in the app/browser storage and are not automatically synchronized between devices.
+- The AI separation API is still a separate Python service; the Android wrapper does not run Demucs locally.
