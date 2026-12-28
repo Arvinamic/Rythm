@@ -1,72 +1,28 @@
-# RHYTHM STRIKE V6 — Song Lab
+# RIFF — Mobile Music Tiles
 
-V6 adds a lightweight local player identity and song-library layer, plus pitch-aware MIDI chart export.
+RIFF is a mobile-first falling-tile rhythm game. Import an audio file, generate a playable chart locally, choose 4, 5 or 6 lanes, and tap the tiles as they reach the hit line.
 
-## V6 features
+## Run it
 
-- Local player profile name used to scope personal records.
-- Local song library for organizing song entries and chart sessions (audio files are not copied into browser storage).
-- Pitch estimation on detected onset windows; generated chart notes store estimated MIDI pitches.
-- MIDI export uses estimated pitches rather than a fixed lane-only pitch mapping.
-- Retains six-source Demucs separation, six-lane rhythm gameplay, practice speed, seek, tap tempo, timing calibration, per-stem volume/mute, chart editor, JSON chart/replay export and local personal records.
+### GitHub Pages
+Enable GitHub Pages for the `main` branch and repository root, then open the published site on your phone. The game is a static web app; local song playback and chart generation run in the browser.
 
-## Run locally
+### Local
+Serve this folder with any static HTTP server and open `index.html`. Audio decoding uses the browser Web Audio API.
 
-Requirements: Python 3.10/3.11 recommended, FFmpeg installed and available on PATH, and enough RAM/disk space for Demucs. A GPU is helpful but not required; CPU processing can be slow.
+## Gameplay
+- Import browser-supported audio files (MP3, WAV, M4A, OGG, AAC, FLAC; actual support depends on the browser).
+- Generate an onset-based chart locally without AI.
+- Choose 4, 5 or 6 lanes and Easy, Normal or Hard density.
+- Tap anywhere in a lane to hit a note near the timing window.
+- Play, pause and restart the song.
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn server:app --host 127.0.0.1 --port 8000
-```
+## Instrument modes and optional AI
+Full Song mode uses the original imported audio. Guitar, piano, drums, bass and vocals modes are intended for AI-separated stems. To enable them, enter the URL of a running compatible backend and use **Separate Instruments with AI**. The included FastAPI server exposes `POST /api/separate` and `GET /api/jobs/{job_id}`; it uses Demucs and requires Python, dependencies and FFmpeg. Static hosting such as GitHub Pages cannot run this backend itself.
 
-Open `index.html` in a browser (or serve the repository with a static web server). In the AI Separation panel, use backend URL `http://127.0.0.1:8000`, choose an audio file, and click **Separate Instruments**.
-
-## Limitations
-
-- Pitch estimation is a lightweight autocorrelation estimate around onset times, not a polyphonic transcription model. It may return octave errors or the strongest harmonic, especially for chords and dense mixes.
-- Chord transcription and dedicated drum-hit classification are not yet implemented. The current chart generator still produces one note per detected onset per stem.
-- The song library stores song metadata only; it does not persist audio files. Re-import audio to play it again after reloading the page.
-- Profile, records, chart library and song metadata are stored in browser localStorage and are local to the current browser.
-- MIDI output is an approximate pitch-aware game chart, not a faithful score transcription.
-- Demucs' six-source model returns guitar, piano, drums, bass, vocals and other. Separation is approximate and can contain bleed/artifacts.
-- Do not expose the unauthenticated development API directly to the public internet. Add authentication, HTTPS, rate limiting and storage cleanup before deployment.
-
-## API
-
-- `GET /api/health`
-- `POST /api/separate` multipart form field `file`
-- `GET /api/jobs/{job_id}`
-- `GET /outputs/{job_id}/{stem}.wav`
-
-
-## Android app and installable web app
-
-The project now includes an installable Progressive Web App (PWA) shell and a Capacitor Android wrapper.
-
-### Install on Android as a PWA
-
-1. Publish the repository with GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
-2. Open the published HTTPS site in Chrome on Android.
-3. Use Chrome's menu → **Install app** (or **Add to Home screen**).
-
-The PWA caches the app shell for repeat/offline launches. Audio separation still requires the FastAPI + Demucs backend and an internet connection to reach it.
-
-### Build an Android APK with GitHub Actions
-
-1. Push the repository to GitHub.
-2. Open **Actions** → **Build Android APK**.
-3. Run the workflow manually with **Run workflow**, or let a matching code change trigger it.
-4. When it finishes, open the workflow run and download the `rhythm-strike-android-debug` artifact. It contains `app-debug.apk`.
-
-This workflow builds a debug APK. It is suitable for personal testing; a signed release APK/AAB and Play Store publication require a release signing setup.
-
-### Android notes
-
-- The Android wrapper packages the same web game using Capacitor; the browser/PWA version remains available.
-- Profile, records and song metadata remain stored locally in the app/browser storage and are not automatically synchronized between devices.
-- The AI separation API is still a separate Python service; the Android wrapper does not run Demucs locally.
+## Current limitations
+- Local chart generation detects approximate audio onsets; it is not professional beat tracking or transcription.
+- Notes are distributed across selected lanes for arcade gameplay, not identified as exact instrument notes.
+- Instrument-specific playback requires successful AI separation and a reachable backend.
+- Browser audio codec support varies by device.
+- No account or cloud song storage is included; imported audio is processed locally unless the user explicitly sends it to the configured AI backend.
