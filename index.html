@@ -5,7 +5,14 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}body{background:radial-gradient(ellipse at 50% -10%,#38304f 0,transparent 55%),var(--bg)}button,input,select{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation}.app{max-width:980px;margin:auto;padding:12px 14px calc(24px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 14px}.logo{font-size:26px;font-weight:1000;letter-spacing:-2px}.logo b{color:var(--lime)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--lime);font-size:11px;font-weight:800}.panel{background:linear-gradient(145deg,#202133,#171824);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 28px #0004}.heading{font-size:12px;font-weight:900;letter-spacing:1.6px;color:var(--muted);margin:0 0 11px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#292b40;border-radius:12px;padding:11px 14px;font-weight:800;min-height:46px}.btn.primary{background:var(--lime);border-color:var(--lime);color:#171a0d}.btn.selected{border-color:var(--lime);background:#343b27;box-shadow:inset 0 0 0 1px var(--lime);color:var(--lime)}.btn:disabled{opacity:.45}.file{display:block;width:100%;border:1px dashed #656783;border-radius:13px;padding:12px;background:#11121d;color:var(--muted)}input[type=file]{width:100%;font-size:13px}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setting{background:#12131f;border:1px solid var(--line);padding:11px;border-radius:13px;min-width:0}.setting label{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:7px}.setting select{width:100%;background:#27293b;border:1px solid #44465e;color:white;border-radius:9px;padding:10px}.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.lanes button{min-height:44px;padding:8px 2px}.game{position:relative;background:#0b0c15;border:1px solid #3b3d58;border-radius:18px;overflow:hidden;touch-action:none}.gameTop{position:absolute;z-index:3;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.score{font-weight:1000;font-size:19px;text-shadow:0 2px 12px #000}.combo{color:var(--lime);font-size:12px;font-weight:900}.game canvas{display:block;width:100%;height:min(56vh,540px);min-height:330px;touch-action:none}.hitline{position:absolute;bottom:19%;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--lime),var(--pink),var(--blue),transparent);box-shadow:0 0 16px #d9ff5599;pointer-events:none}.playHint{position:absolute;bottom:6%;width:100%;text-align:center;color:#ffffff66;font-size:10px;letter-spacing:2px;pointer-events:none}.gameActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gameActions button{min-height:48px}.note{font-size:11px;color:var(--muted);line-height:1.5}.instrumentGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.instrumentGrid button{min-height:52px;padding:8px 4px;font-size:12px}.instrumentGrid button span{display:block;font-size:17px;margin-bottom:2px}.hide{display:none!important}.meter{height:6px;border-radius:10px;background:#303247;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--pink))}.footer{text-align:center;color:#74758b;font-size:10px;padding:12px}
 @media(min-width:760px){.app{padding:22px}.columns{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}.left .panel{margin-bottom:12px}.game canvas{height:540px}.gameActions{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:390px){.app{padding:8px 9px calc(18px + env(safe-area-inset-bottom))}.panel{padding:11px;border-radius:15px}.instrumentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.game canvas{min-height:300px;height:48vh}.btn{padding:10px}.settings{gap:7px}}
-</style></head>
+:root{--bg:#090a12;--panel:#171a2a;--line:#343954;--ink:#f7f5ff;--muted:#9da4c2;--lime:#d8ff57;--pink:#ff4d9d;--blue:#7186ff;--cyan:#51e6df}
+body{background:radial-gradient(ellipse at 12% 0%,#3b285d 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#122d4b 0,transparent 32%),#090a12}
+.app{max-width:1120px;padding-top:18px}.top{padding:10px 4px 20px}.logo{font-size:34px;letter-spacing:-2.5px;text-shadow:0 0 28px #d8ff5733}.tag{font-size:10px;letter-spacing:3px}.pill{background:#d8ff5712;border-color:#d8ff574d;box-shadow:0 0 24px #d8ff5712}
+.panel{background:linear-gradient(145deg,#22253aee,#131522f5);border:1px solid #444866;border-radius:20px;box-shadow:0 16px 42px #0007,inset 0 1px #ffffff0b;backdrop-filter:blur(14px);padding:16px}
+.heading{color:#c4c8df;font-size:11px;letter-spacing:2px}.btn{background:linear-gradient(145deg,#303650,#22263a);border-color:#4b5273;transition:transform .15s,border-color .15s,filter .15s;box-shadow:0 5px 14px #0003}.btn:active{transform:scale(.97)}.btn.primary{background:linear-gradient(110deg,#e4ff72,#b7ed43);box-shadow:0 5px 22px #d8ff5733;color:#171a0d}.btn.selected{background:linear-gradient(145deg,#3b4529,#242d21);border-color:var(--lime);box-shadow:0 0 0 1px #d8ff5744,0 0 22px #d8ff571c}
+.setting{background:#0e1120;border-color:#363d5d}.setting select,.setting input{background:#222841!important;border-color:#485071!important}.file{background:linear-gradient(120deg,#121629,#171a2a);border-color:#7780a9;color:#d9def7}.game{border-radius:22px;border-color:#60688f;box-shadow:0 0 0 1px #ffffff08,0 18px 50px #0008,0 0 36px #7186ff16;background:radial-gradient(ellipse at 50% 100%,#222c4d,#0a0c18 65%)}.game canvas{height:min(62vh,650px);min-height:360px}.hitline{height:4px;bottom:19%;box-shadow:0 0 9px #d9ff55,0 0 24px #ff4d9d99}.gameTop{top:14px}.score{font-size:24px;letter-spacing:2px}.combo{font-size:13px;text-shadow:0 0 12px #d9ff5588}.instrumentGrid button{border-radius:15px;min-height:60px}.instrumentGrid button span{font-size:20px}.status{color:#bdc3df}.meter{height:7px;background:#303650}.meter i{box-shadow:0 0 14px #ff4d9d}.footer{letter-spacing:1px}
+@media(min-width:760px){.app{padding:26px}.columns{grid-template-columns:350px 1fr;gap:18px}.game canvas{height:620px}.left .panel{margin-bottom:16px}}
+@media(max-width:390px){.app{padding:8px 9px calc(18px + env(safe-area-inset-bottom))}.top{padding-bottom:12px}.logo{font-size:29px}.panel{padding:12px}.game canvas{min-height:330px;height:53vh}}</style></head>
 <body><main class="app">
 <header class="top"><div><div class="logo">RIFF<b>///</b></div><div class="tag">YOUR MUSIC. YOUR RHYTHM.</div></div><div class="pill">MOBILE RHYTHM GAME</div></header>
 <section class="panel"><h2 class="heading">01 / ADD YOUR MUSIC</h2><label class="file">Choose an audio file<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac"></label><div class="status" id="songStatus">Import a song to create a playable chart.</div><div class="row" style="margin-top:10px"><button class="btn primary" id="analyze">CREATE CHART</button><button class="btn" id="playSong">PLAY MUSIC</button></div><div class="meter"><i id="progress"></i></div></section>
@@ -32,7 +39,60 @@ function draw(){const w=board.clientWidth,h=board.clientHeight;if(!w||!h)return;
 const now=playing?audio.currentTime:pausedAt;for(const n of notes){if(n.hit)continue;const y=h*.81-(n.t-now)*Math.max(150,h*.55);if(y< -30||y>h+20)continue;const x=n.lane*lw+lw*.12;g.shadowColor=colors[n.lane%6];g.shadowBlur=16;g.fillStyle=colors[n.lane%6];roundRect(g,x,y,lw*.76,18,7);g.fill();g.shadowBlur=0;g.strokeStyle='#fff';g.lineWidth=1.5;roundRect(g,x+3,y+3,lw*.76-6,12,4);g.stroke()} }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function updateHud(){$('score').textContent=String(score).padStart(6,'0');$('combo').textContent=combo+' COMBO'}
-function makeChart(){if(!buffer){say('songStatus','Choose a song first.');return}const raw=buffer.getChannelData(0),sr=buffer.sampleRate,hop=512,windowSize=1024,energy=[];for(let i=0;i+windowSize<raw.length;i+=hop){let sum=0;for(let j=0;j<windowSize;j+=4){const v=raw[i+j];sum+=v*v}energy.push(Math.sqrt(sum/(windowSize/4)))}const peaks=[],step=hop/sr;for(let i=2;i<energy.length-2;i++){const base=(energy[i-1]+energy[i-2]+energy[i+1]+energy[i+2])/4,flux=energy[i]-base;if(flux>Math.max(.009,base*.22)&&energy[i]>.012&&(peaks.length===0||i*step-peaks[peaks.length-1]>.19)){peaks.push(i*step)}}const diff=$('difficulty').value,threshold=diff==='easy'?.34:diff==='hard'?.17:.24;let chosen=peaks.filter((t,i)=>i===0||t-peaks[i-1]>threshold);if(chosen.length<8){for(let t=.5;t<buffer.duration;t+=diff==='hard'?.35:.5)chosen.push(t)}notes=chosen.map((t,i)=>({t,lane:(i*3+Math.floor(t*2))%lanes,hit:false}));notes.sort((a,b)=>a.t-b.t);say('songStatus',file.name+' · '+Math.floor(buffer.duration/60)+':'+String(Math.floor(buffer.duration%60)).padStart(2,'0')+' · '+notes.length+' notes');say('gameStatus','Chart ready. Press START, then tap the lane when a tile reaches the line.');$('progress').style.width='100%';draw()}
+function makeChart(){
+ if(!buffer){say('songStatus','Choose a song first.');return}
+ say('songStatus','Listening for the beat…');
+ const data=buffer.getChannelData(0),sr=buffer.sampleRate,duration=buffer.duration;
+ const hop=256,size=2048,env=[],centroids=[];
+ // Build an onset envelope from short-time energy changes and spectral brightness.
+ for(let p=0;p+size<data.length;p+=hop){
+  let energy=0,weighted=0,total=0;
+  for(let j=0;j<size;j+=4){
+   const v=data[p+j],a=Math.abs(v);energy+=v*v;
+   const weight=Math.abs(v);weighted+=weight*(j/size);total+=weight;
+  }
+  env.push(Math.sqrt(energy/(size/4)));
+  centroids.push(total?weighted/total:0);
+ }
+ const onset=env.map((v,i)=>Math.max(0,v-(env[i-1]||0)*.72));
+ // Estimate tempo by autocorrelating the onset envelope over plausible beat periods.
+ const framesPerSecond=sr/hop,minLag=Math.round(framesPerSecond*60/175),maxLag=Math.round(framesPerSecond*60/65);
+ let bestLag=0,bestScore=-1;
+ for(let lag=minLag;lag<=maxLag;lag++){
+  let score=0;
+  for(let i=lag;i<onset.length;i++)score+=onset[i]*onset[i-lag];
+  if(score>bestScore){bestScore=score;bestLag=lag}
+ }
+ const bpm=bestLag?60*framesPerSecond/bestLag:120,beat=60/bpm;
+ // Find the strongest phase offset within one beat, then place a stable beat grid.
+ let phase=0,phaseScore=-1;
+ for(let f=0;f<bestLag;f++){
+  let s=0;for(let i=f;i<onset.length;i+=bestLag)s+=onset[i];
+  if(s>phaseScore){phaseScore=s;phase=f/framesPerSecond}
+ }
+ const diff=$('difficulty').value,subdiv=diff==='easy'?1:diff==='normal'?2:4;
+ const events=[];
+ for(let t=phase;t<duration-.04;t+=beat/subdiv){
+  const frame=Math.min(onset.length-1,Math.max(0,Math.round(t*framesPerSecond)));
+  const local=Math.max(0,onset[frame]||0);
+  const isBeat=Math.abs((t-phase)/beat-Math.round((t-phase)/beat))<.08;
+  // Keep all main beats; subdivisions are admitted only when a transient supports them.
+  if(subdiv===1||isBeat||local>Math.max(.002,(bestScore>0?Math.sqrt(bestScore/onset.length)*.10:.003))){
+   const brightness=centroids[frame]||.3;
+   const lane=Math.min(lanes-1,Math.floor(brightness*lanes*1.65 + (Math.round(t/beat)%lanes)*.37)%lanes);
+   events.push({t:Math.max(0,t),lane,hit:false,accent:isBeat});
+  }
+ }
+ // Sparse/quiet tracks still get a tempo grid rather than arbitrary time-spaced notes.
+ if(events.length<Math.min(8,Math.floor(duration/2))){
+  events.length=0;for(let t=phase;t<duration-.05;t+=beat){events.push({t:Math.max(0,t),lane:events.length%lanes,hit:false,accent:true})}
+ }
+ notes=events.sort((a,b)=>a.t-b.t);
+ score=0;combo=0;updateHud();
+ say('songStatus',file.name+' · '+Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0')+' · ~'+Math.round(bpm)+' BPM · '+notes.length+' notes');
+ say('gameStatus','Beat grid created. Start the song and tap each tile on the hit line.');
+ $('progress').style.width='100%';draw()
+}
 $('audioFile').addEventListener('change',async e=>{file=e.target.files[0];if(!file)return;try{if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(file);audio=new Audio();audio.src=audioUrl;audio.preload='auto';audio.load();ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();buffer=await ctx.decodeAudioData(await file.arrayBuffer());score=0;combo=0;notes=[];say('songStatus','Loaded '+file.name+' · '+Math.round(buffer.duration)+' seconds');say('gameStatus','Now create a chart.');updateHud()}catch(err){say('songStatus','Could not decode this audio file: '+err.message)}});
 $('analyze').onclick=makeChart;
 $('playSong').onclick=async()=>{if(!audio){say('gameStatus','Choose a song first.');return}if(ctx&&ctx.state==='suspended')await ctx.resume();if(audio.paused){await audio.play();say('gameStatus','Music playing.')}else{audio.pause();say('gameStatus','Music paused.')}};
