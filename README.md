@@ -1,17 +1,17 @@
-# RHYTHM STRIKE V4 — Performance Studio
+# RHYTHM STRIKE V5 — Replay & Records
 
-V4 builds on the V3 AI stem-separation workflow and adds performance/practice controls to the six-lane rhythm game.
+V5 adds a local competitive layer to the V4 six-lane rhythm game.
 
-## V4 features
+## V5 features
 
-- Practice playback speed: 50%, 75%, 100%, 125% and 150%, with the note highway synchronized to the adjusted audio rate.
-- Seek bar for jumping through a song during practice.
-- Per-stem volume and mute controls for guitar, piano, drums, vocals, bass and other.
-- Tap-tempo helper to estimate BPM from repeated taps.
-- Timing calibration offset (milliseconds) for adjusting hit judgement to a display/input setup.
-- Three judgement grades: Perfect, Great and Good, with score/combo tracking.
-- Four chart difficulty presets, lane editor, local chart library and JSON import/export.
-- Demucs `htdemucs_6s` backend for six-source separation.
+- Session judgement log with lane, event time, chart time and hit offset.
+- Exportable replay log as JSON.
+- Local personal records by song, difficulty and instrument mode.
+- Performance ranks (S/A/B/C/D) based on hit accuracy.
+- Combo score multipliers: x1.2 from 5 combo, x1.5 from 15, and x2 from 30.
+- Export the current chart as a standard MIDI file (six lane pitches).
+- V3/V4/V5 chart-library migration when loading saved charts.
+- Retains practice speed, seeking, tap tempo, timing calibration, stem volume/mute, chart editing and AI stem separation.
 
 ## Run locally
 
@@ -36,8 +36,9 @@ For a phone or another device, the browser must be able to reach the backend hos
 - Demucs' six-source model returns guitar, piano, drums, bass, vocals and an "other" stem. Separation is AI estimation; bleed and artifacts are normal.
 - The chart generator uses audio transient/onset estimates snapped to a BPM grid. It is a chart-drafting aid, not a perfect transcription system. Edit charts to polish timing.
 - The BPM helper is tap-based; it does not yet infer tempo automatically from the entire song.
-- Timing calibration affects note judgement, while practice speed changes both the audio playback rate and the chart clock.
-- The V4 chart library uses browser localStorage. Export JSON for portable backups.
+- The MIDI export maps six lanes to six pitches; it is a playable chart representation, not a transcription of the original instrument notes.
+- Replay export records judgements and offsets; it does not yet re-simulate the audio/gameplay as a video replay.
+- Personal records and chart libraries are stored in browser localStorage and are local to that browser. Export chart/replay JSON for backups.
 - Model weights and copyrighted music are not included. Demucs downloads pretrained weights on first use.
 
 ## API
