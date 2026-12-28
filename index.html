@@ -16,12 +16,12 @@
 <script>
 (()=>{
 const $=id=>document.getElementById(id),cv=$('board'),cx=cv.getContext('2d'),K=['F','G','H','J','K','L'],C=['#ff55d6','#ff9b55','#ffe06b','#62e6ff','#8d82ff','#7af0bb'],types=['guitar','piano','drums','vocals'];
-let ac=null, mix=null, stems={},mode='all',chart=[],playing=false,editing=false,raf=0,start=0,offset=0,duration=32,score=0,combo=0,best=0,hits=0,misses=0,judged=0,pressed=new Set(),holdStarted={},currentName='Neon Pulse',lastAnalysis=null;
+let ac=null, mix=null, stems={},mode='all',chart=[],playing=false,editing=false,raf=0,startAt=0,offset=0,duration=32,score=0,combo=0,best=0,hits=0,misses=0,judged=0,pressed=new Set(),holdStarted={},currentName='Neon Pulse',lastAnalysis=null;
 const demo=[];for(let t=1;t<31;t+=.42)demo.push({t,lane:Math.floor((Math.sin(t*2.7)+1)*2.8),len:0,kind:'mix',hit:false,miss:false});
 chart=demo.map(n=>({...n}));
 const toast=s=>{let e=$('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)};
 const fmt=s=>String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.floor(Math.max(0,s)%60)).padStart(2,'0');
-function time(){return playing&&ac?Math.max(0,ac.currentTime-start):offset}
+function time(){return playing&&ac?Math.max(0,ac.currentTime-startAt):offset}
 function resize(){let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);draw()}new ResizeObserver(resize).observe(cv);
 function geom(){let w=cv.clientWidth,h=cv.clientHeight,tw=Math.min(w*.23,200),bw=Math.min(w*.88,720);return{w,h,c:w/2,ty:h*.09,by:h*.91,tw,bw,hit:h*.91-62}}
 function laneX(i,y,g){let p=(y-g.ty)/(g.by-g.ty),ww=g.tw+(g.bw-g.tw)*p;return g.c-ww/2+ww/6*i}
@@ -35,7 +35,7 @@ let now=time(),travel=(g.by-g.hit)/2.35;for(let n of visible()){if(n.hit||n.miss
 function hud(){$('score').textContent=String(score).padStart(6,'0');$('combo').innerHTML=combo+'<small>COMBO</small>';$('hits').textContent=hits;$('misses').textContent=misses;$('best').textContent=best;$('accuracy').textContent=(judged?hits/judged*100:100).toFixed(1)+'%'}
 function reset(){score=combo=best=hits=misses=judged=0;chart.forEach(n=>{n.hit=false;n.miss=false});hud();offset=0;$('progress').style.width='0%';$('clock').textContent='00:00 / '+fmt(duration);draw()}
 function selectedStems(){return mode==='all'?Object.keys(stems):stems[mode]?[mode]:[]}
-function start(){if(playing)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let chosen=selectedStems();if(mix){chosen=['__mix']}if(chosen.length){start=ac.currentTime+.12;let tracks=chosen[0]==='__mix'?[mix]:chosen.map(k=>stems[k].buffer);tracks.forEach(buf=>{let s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start(start-offset);});}else start=ac.currentTime-offset;playing=true;$('play').textContent='Ⅱ PAUSE';$('state').textContent='PLAYING';raf=requestAnimationFrame(tick)}
+function start(){if(playing)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let chosen=selectedStems();if(mix){chosen=['__mix']}if(chosen.length){startAt=ac.currentTime+.12;let tracks=chosen[0]==='__mix'?[mix]:chosen.map(k=>stems[k].buffer);tracks.forEach(buf=>{let s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start(startAt,offset);});}else startAt=ac.currentTime-offset;playing=true;$('play').textContent='Ⅱ PAUSE';$('state').textContent='PLAYING';raf=requestAnimationFrame(tick)}
 function pause(){if(!playing)return;offset=time();playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ RESUME';$('state').textContent='PAUSED';draw()}
 function tick(){if(!playing)return;let t=time();for(let n of visible()){if(!n.hit&&!n.miss&&t>n.t+.2+(n.len||0)){n.miss=true;misses++;judged++;combo=0;hud()}}$('progress').style.width=Math.min(100,t/duration*100)+'%';$('clock').textContent=fmt(t)+' / '+fmt(duration);draw();if(t>=duration){pause();$('state').textContent='FINISHED';return}raf=requestAnimationFrame(tick)}
 function judge(lane){if(!playing)return;let t=time(),arr=visible().filter(n=>n.lane===lane&&!n.hit&&!n.miss).sort((a,b)=>Math.abs(a.t-t)-Math.abs(b.t-t)),n=arr[0];if(n&&Math.abs(n.t-t)<=(n.len?.26:.2)){n.hit=true;hits++;judged++;combo++;best=Math.max(best,combo);score+=Math.round(1000*(1-Math.abs(n.t-t)/.24));hud();draw()}else{combo=0;hud()}}
