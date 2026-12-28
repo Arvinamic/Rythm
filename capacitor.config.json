@@ -1,0 +1,9 @@
+{
+  "appId": "com.arvinamic.rhythmstrike",
+  "appName": "RHYTHM STRIKE",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
