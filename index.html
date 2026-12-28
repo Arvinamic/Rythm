@@ -35,6 +35,49 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #72dfff;outline-
 @media(max-width:370px){.controls .btn{font-size:9px}.controls .row{grid-template-columns:35px minmax(0,1fr) 42px 82px}.modes{gap:6px}.mode{padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* V7.1 mobile layout redesign — not just color tweaks */
+@media(max-width:650px){
+  .app{padding:8px 10px calc(24px + env(safe-area-inset-bottom))}
+  .top{position:sticky;top:0;z-index:20;margin:0 -10px 12px;padding:10px 14px;background:#090b18ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+  .brand h1{font-size:15px}.logo{width:38px;height:38px}
+  .layout{display:flex;flex-direction:column;gap:12px}
+  .layout>main{order:0}.layout>.side{display:contents}
+  .side>section:nth-child(1){order:1}
+  .side>section:nth-child(2){order:2}
+  .side>section:nth-child(3){order:3}
+  .side>section:nth-child(4){order:4}
+  .side>section:nth-child(5){order:5}
+  .side>section:nth-child(6){order:6}
+  .side>section:nth-child(7){order:7}
+  .side>section:nth-child(8){order:8}
+  .side>section:nth-child(9){order:9}
+  .panel{border-radius:18px}
+  .head{padding:12px 14px}
+  .stage{height:39vh;min-height:270px;max-height:390px}
+  .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:11px}
+  .controls .btn{min-width:0;width:100%;padding:9px 3px;font-size:10px;white-space:nowrap}
+  .controls .bar{grid-column:1/-1;order:4;width:100%}
+  .controls #clock{grid-column:1/-1;justify-self:end;order:5;margin:0}
+  .controls .row{grid-column:1/-1;order:6;width:100%!important}
+  .side>section:nth-child(1){overflow:hidden}
+  .side>section:nth-child(1) .desc{margin-bottom:10px}
+  .modes{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .mode{flex:0 0 145px;min-height:76px;scroll-snap-align:start;border-radius:15px;padding:12px;text-align:left;white-space:normal}
+  .mode.active{transform:translateY(-2px)}
+  .side>section:nth-child(2){background:linear-gradient(145deg,#211638,#111426);border-color:#6b3d82}
+  .side>section:nth-child(2) .upload{background:#0b0d1b;border-color:#9561ae}
+  .side>section:nth-child(2) #separate{min-height:52px;font-size:12px;letter-spacing:.07em}
+  .side>section:nth-child(2) .api{background:#0b0e1c}
+  .side>section:nth-child(3) .stem{padding:12px 2px}
+  .side>section:nth-child(4) .row{align-items:center}
+  .side>section:nth-child(5) .editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .side>section:nth-child(5) .editor .btn{width:100%}
+  .side>section:nth-child(6) .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .side>section:nth-child(7) .editor,.side>section:nth-child(8) .editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer{font-size:9px;padding:6px 12px}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo">♫</div><div><h1>RHYTHM STRIKE</h1><small class="tag">V7 // SONG LAB & SMART CHARTS</small></div></div><div class="tag">PLAYER // SIX-LANE MODE</div></header>
 <div class="layout"><main class="panel"><div class="head"><div><div class="tag">NOW PLAYING</div><div class="song" id="songName">Neon Pulse · Demo chart</div></div><div class="tag" id="state">READY</div></div><div class="stage"><canvas id="board"></canvas><div class="hud"><div><small>SCORE</small><b id="score">000000</b></div><div style="text-align:right"><small>ACCURACY</small><b id="accuracy">100.0%</b></div></div><div class="combo" id="combo">0<small>COMBO</small></div><div class="keys" id="keys"></div></div><div class="controls"><button class="btn primary" id="play">▶ PLAY</button><button class="btn" id="restart">↺ RESTART</button><button class="btn" id="edit">✎ EDIT CHART</button><div class="bar"><i id="progress"></i></div><span class="tag" id="clock">00:00 / 00:32</span><div class="row" style="width:100%;margin:2px 0 0"><label>SEEK</label><input id="seek" type="range" min="0" max="32" step=".01" value="0" style="flex:1"><label>SPEED</label><select id="speed" style="max-width:90px"><option value=".5">50%</option><option value=".75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select></div></div></main>
