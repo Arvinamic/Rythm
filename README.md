@@ -1,17 +1,14 @@
-# RHYTHM STRIKE V5 — Replay & Records
+# RHYTHM STRIKE V6 — Song Lab
 
-V5 adds a local competitive layer to the V4 six-lane rhythm game.
+V6 adds a lightweight local player identity and song-library layer, plus pitch-aware MIDI chart export.
 
-## V5 features
+## V6 features
 
-- Session judgement log with lane, event time, chart time and hit offset.
-- Exportable replay log as JSON.
-- Local personal records by song, difficulty and instrument mode.
-- Performance ranks (S/A/B/C/D) based on hit accuracy.
-- Combo score multipliers: x1.2 from 5 combo, x1.5 from 15, and x2 from 30.
-- Export the current chart as a standard MIDI file (six lane pitches).
-- V3/V4/V5 chart-library migration when loading saved charts.
-- Retains practice speed, seeking, tap tempo, timing calibration, stem volume/mute, chart editing and AI stem separation.
+- Local player profile name used to scope personal records.
+- Local song library for organizing song entries and chart sessions (audio files are not copied into browser storage).
+- Pitch estimation on detected onset windows; generated chart notes store estimated MIDI pitches.
+- MIDI export uses estimated pitches rather than a fixed lane-only pitch mapping.
+- Retains six-source Demucs separation, six-lane rhythm gameplay, practice speed, seek, tap tempo, timing calibration, per-stem volume/mute, chart editor, JSON chart/replay export and local personal records.
 
 ## Run locally
 
@@ -27,23 +24,21 @@ pip install -r requirements.txt
 uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
-Open `index.html` in a browser (or serve the repository with a static web server). In the AI Separation panel, use backend URL `http://127.0.0.1:8000`, choose an audio file, and click **Separate Instruments**. The first run downloads the pretrained model and may take a while.
+Open `index.html` in a browser (or serve the repository with a static web server). In the AI Separation panel, use backend URL `http://127.0.0.1:8000`, choose an audio file, and click **Separate Instruments**.
 
-For a phone or another device, the browser must be able to reach the backend host. Do not expose this unauthenticated development API directly to the public internet. Put it behind authentication, HTTPS, rate limiting and storage cleanup before deploying publicly. Configure allowed browser origins with `CORS_ORIGINS` and upload size with `MAX_UPLOAD_MB`.
+## Limitations
 
-## Important limitations
-
-- Demucs' six-source model returns guitar, piano, drums, bass, vocals and an "other" stem. Separation is AI estimation; bleed and artifacts are normal.
-- The chart generator uses audio transient/onset estimates snapped to a BPM grid. It is a chart-drafting aid, not a perfect transcription system. Edit charts to polish timing.
-- The BPM helper is tap-based; it does not yet infer tempo automatically from the entire song.
-- The MIDI export maps six lanes to six pitches; it is a playable chart representation, not a transcription of the original instrument notes.
-- Replay export records judgements and offsets; it does not yet re-simulate the audio/gameplay as a video replay.
-- Personal records and chart libraries are stored in browser localStorage and are local to that browser. Export chart/replay JSON for backups.
-- Model weights and copyrighted music are not included. Demucs downloads pretrained weights on first use.
+- Pitch estimation is a lightweight autocorrelation estimate around onset times, not a polyphonic transcription model. It may return octave errors or the strongest harmonic, especially for chords and dense mixes.
+- Chord transcription and dedicated drum-hit classification are not yet implemented. The current chart generator still produces one note per detected onset per stem.
+- The song library stores song metadata only; it does not persist audio files. Re-import audio to play it again after reloading the page.
+- Profile, records, chart library and song metadata are stored in browser localStorage and are local to the current browser.
+- MIDI output is an approximate pitch-aware game chart, not a faithful score transcription.
+- Demucs' six-source model returns guitar, piano, drums, bass, vocals and other. Separation is approximate and can contain bleed/artifacts.
+- Do not expose the unauthenticated development API directly to the public internet. Add authentication, HTTPS, rate limiting and storage cleanup before deployment.
 
 ## API
 
 - `GET /api/health`
 - `POST /api/separate` multipart form field `file`
-- `GET /api/jobs/{job_id}` returns queued/processing/complete/failed and output stem URLs
-- `GET /outputs/{job_id}/{stem}.wav` serves separated audio
+- `GET /api/jobs/{job_id}`
+- `GET /outputs/{job_id}/{stem}.wav`
