@@ -9,7 +9,7 @@ DATA = ROOT / "data"
 OUT = DATA / "outputs"
 INBOX = DATA / "uploads"
 for p in (OUT, INBOX): p.mkdir(parents=True, exist_ok=True)
-app = FastAPI(title="RHYTHM STRIKE V4 Separation API")
+app = FastAPI(title="RHYTHM STRIKE V5 Separation API")
 origins = os.getenv("CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 app.mount("/outputs", StaticFiles(directory=str(OUT)), name="outputs")
