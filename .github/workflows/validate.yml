@@ -1,0 +1,36 @@
+name: Validate RIFF
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  syntax-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check embedded JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert scripts, "No inline application script found"
+          Path("/tmp/riff-app.js").write_text("\n".join(scripts))
+          PY
+          node --check /tmp/riff-app.js
+      - name: Check required UI and backend routes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text()
+          server = Path("server.py").read_text()
+          for token in ["audioFile", "data-lanes", "data-mode", "start", "pause", "restart", "requestAnimationFrame", "pointerdown", "/api/separate", "/api/jobs/"]:
+              assert token in html, f"Missing UI/game feature: {token}"
+          for token in ['@app.post("/api/separate")', '@app.get("/api/jobs/{job_id}")']:
+              assert token in server, f"Backend route mismatch: {token}"
+          print("RIFF static smoke checks passed")
+          PY
